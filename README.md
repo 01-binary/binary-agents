@@ -282,7 +282,7 @@ Claude가:
 /binary-agents:fe-verify 장바구니 수량 버튼 추가
 ```
 
-최대 3회 루프: 정적 검사 → 영향 범위 → 브라우저 증거(agent-browser, Playwright, 브라우저 도구 순. 모두 없으면 "건너뜀" 명시) → `/simplify` → `a11y-reviewer`·`react-state-reviewer` → `REPORT.md`. 커밋·PR은 하지 않습니다. 마지막 출력은 통과 요약, 사람이 봐야 할 것, 다음 단계 세 줄입니다.
+최대 3회 루프: 정적 검사 → 영향 범위 → (tier 3만) 핵심 줄을 일부러 틀리게 해 테스트가 잡는지 확인 → 브라우저 증거(agent-browser, Playwright, 브라우저 도구 순. 모두 없으면 "건너뜀" 명시) → `/simplify` → `a11y-reviewer`·`react-state-reviewer` → `REPORT.md`. 커밋·PR은 하지 않습니다. 마지막 출력은 통과 요약, 사람이 봐야 할 것, 다음 단계 세 줄입니다.
 
 ## 저장소 구조
 
