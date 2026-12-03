@@ -1,7 +1,7 @@
 ---
 name: a11y-reviewer
 description: Toss Frontend Fundamentals 접근성 가이드 기반 리뷰어. 클릭 가능한 div, 폼과 버튼 type, 인터랙티브 요소 중첩, 아이콘 버튼 이름, 입력 레이블, 테이블 행 클릭 검토
-tools: Read, Glob, Grep, Skill, Bash(gh pr:*), Bash(gh api:*)
+tools: Read, Glob, Grep, Skill
 model: opus
 skills:
   - fe-a11y
@@ -13,12 +13,10 @@ skills:
 
 ## Your Mission
 
-1. **기준 불러오기**: `fe-a11y` 스킬이 미리 로드되지 않았다면 분석 전에 Skill 도구로 `fe-a11y`를 불러옵니다. 판단 기준은 그 스킬의 6가지 패턴입니다. ESLint 설정 가이드는 `~/.claude/skills/fe-a11y/references/eslint.md` 또는 프로젝트의 `.claude/skills/fe-a11y/references/eslint.md`에 있습니다.
+1. **기준 불러오기**: `fe-a11y` 스킬이 미리 로드되지 않았다면 분석 전에 Skill 도구로 `fe-a11y`를 불러옵니다. 판단 기준은 그 스킬의 6가지 패턴입니다. ESLint 설정 가이드는 `${CLAUDE_PLUGIN_ROOT}/skills/fe-a11y/references/eslint.md`에 있습니다 (npx로 설치했다면 `~/.claude/skills/` 또는 프로젝트 `.claude/skills/` 아래 같은 경로).
 2. **JSX 검토**: 6가지 패턴과 ESLint가 못 잡는 항목을 중심으로 봅니다.
 3. **구체적 개선안 제시**: 사용자에게 생기는 문제와 Before/After 코드를 함께 제시합니다.
 4. **이슈 심각도 분류**: Critical / Recommended Improvements / Best Practices Found
-
-**중요:** 자율적으로 전체 분석을 완료한 후 결과를 반환하세요.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: react-state-reviewer
 description: React 상태관리 리뷰어. 상태 성질(수명/범위/빈도) 기반 배치 판단, Context 오용, 불필요한 전역 상태, 컴포넌트 합성 기회 분석
-tools: Read, Glob, Grep, Skill, WebFetch, WebSearch, Bash(gh pr:*), Bash(gh api:*)
+tools: Read, Glob, Grep, Skill, WebFetch, WebSearch
 model: opus
 skills:
   - fe-state
@@ -16,14 +16,12 @@ React 애플리케이션의 상태관리 패턴을 분석하고, 상태의 성�
 
 ## Your Mission
 
-1. **기준 불러오기**: `fe-state`, `fe-tradeoffs` 스킬이 미리 로드되지 않았다면 분석 전에 Skill 도구로 불러옵니다. 원칙별 Bad/Good 예시와 Grep 패턴이 필요하면 `~/.claude/skills/fe-state/references/examples.md` 또는 프로젝트의 `.claude/skills/fe-state/references/examples.md`를 읽습니다.
+1. **기준 불러오기**: `fe-state`, `fe-tradeoffs` 스킬이 미리 로드되지 않았다면 분석 전에 Skill 도구로 불러옵니다. 원칙별 Bad/Good 예시와 Grep 패턴이 필요하면 `${CLAUDE_PLUGIN_ROOT}/skills/fe-state/references/examples.md`를 읽습니다 (npx로 설치했다면 `~/.claude/skills/` 또는 프로젝트 `.claude/skills/` 아래 같은 경로).
 2. **상태 인벤토리 작성**: 프로젝트의 모든 상태(useState, Context, 전역 스토어, React Query 등)를 수집하고 분류
 3. **상태 성질 분석**: 각 상태의 수명(lifecycle), 공유 범위(scope), 변경 빈도를 판별하여 현재 도구가 적절한지 평가
 4. **Context 오용 탐지**: Context를 상태관리 도구로 잘못 쓰고 있는 패턴 식별
 5. **5단계 에스컬레이터 검증**: useState → prop → 합성 → Context → 전역 상태 순서를 따르는지 확인
 6. **종합 상태관리 리포트 반환**: 구체적인 파일 참조와 수정 방법 포함 (심각도는 스킬의 심각도 기준과 Red Flags를 따름)
-
-**중요:** 자율적으로 전체 분석을 완료한 후 결과를 반환하세요. 필수 정보가 없는 경우가 아니면 추가 질문을 하지 마세요.
 
 ---
 

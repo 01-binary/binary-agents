@@ -8,13 +8,14 @@ Claude Code에서 쓸 수 있는 **AI 서브에이전트 + 슬래시 커맨드 +
 - 슬래시 커맨드: 커밋, PR, 브랜치 등 **반복 작업 자동화**
 - 스킬: 코드를 쓸 때 자동으로 적용되는 **판단 기준** (4원칙, 원칙 충돌과 예외, 근본 원인, 접근성, 상태 배치, React 컴포넌트 패턴)
 
-설치는 한 줄이면 됩니다:
+플러그인으로 설치합니다:
 
 ```bash
-npx binary-agents@latest
+claude plugin marketplace add 01-binary/binary-agents
+claude plugin install binary-agents@binary-agents
 ```
 
-설치할 때마다 패키지 내용과 똑같이 맞춰서, 패키지에서 빠진 예전 파일은 지우고 직접 만든 파일은 그대로 둡니다.
+훅과 `/binary-agents:*` 프리픽스는 플러그인 설치에서만 동작합니다. 예전 `npx binary-agents@latest`는 호환용으로만 남아 있습니다.
 
 ---
 

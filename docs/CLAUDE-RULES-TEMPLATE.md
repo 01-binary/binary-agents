@@ -14,7 +14,7 @@
 ## 명령 (검증은 이걸로 돌린다)
 - typecheck: `pnpm typecheck` · lint: `pnpm lint` · test: `pnpm test` · dev: `pnpm dev` (포트 3000)
 - 작업이 끝났다는 뜻 = 위 셋이 통과하고, UI 변경이면 아래 "UI 완료 정의"까지 충족
-- **코드 변경 작업이 끝나면 항상 `/binary-agents:fe-verify`를 실행**하고, 그 마지막 세 줄(PR·통과 요약·사람이 볼 것)로 보고한다. "됐습니다"로 끝내지 않는다
+- **코드 변경 작업이 끝나면 항상 `/binary-agents:fe-verify`를 실행**하고, 그 마지막 세 줄(통과 요약·사람이 볼 것·다음 단계)로 보고한다. "됐습니다"로 끝내지 않는다
 
 ## 모범 예시 (새 코드는 이 파일의 패턴을 따른다)
 - 컴포넌트: `src/components/Button/`  · 훅: `src/hooks/useXxx.ts` · API 호출: `src/api/posts.ts`

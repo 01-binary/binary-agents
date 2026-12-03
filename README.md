@@ -81,7 +81,7 @@ EOF
 
 ## 슬래시 명령어 (스킬)
 
-플러그인으로 설치하면 `/binary-agents:<이름>`으로 호출합니다. 전부 `disable-model-invocation: true`라 Claude가 임의로 실행하지 않고, 컨텍스트 비용도 호출 전까지 0입니다.
+플러그인으로 설치하면 `/binary-agents:<이름>`으로 호출합니다. `fe-verify`만 Claude가 스스로 부를 수 있고, 나머지는 `disable-model-invocation: true`라 임의로 실행되지 않으며 컨텍스트 비용도 호출 전까지 0입니다.
 
 | 명령어 | 설명 | 언제 |
 |--------|------|------|
@@ -282,7 +282,7 @@ Claude가:
 /binary-agents:fe-verify 장바구니 수량 버튼 추가
 ```
 
-최대 3회 루프: 정적 검사 → 브라우저 증거(Playwright 또는 브라우저 도구, 둘 다 없으면 "건너뜀" 명시) → `/simplify` → `a11y-reviewer`·`react-state-reviewer` → PR(증거 포함). 마지막 출력은 PR 링크, 통과 요약, 사람이 봐야 할 것 세 줄입니다.
+최대 3회 루프: 정적 검사 → 영향 범위 → 브라우저 증거(agent-browser, Playwright, 브라우저 도구 순. 모두 없으면 "건너뜀" 명시) → `/simplify` → `a11y-reviewer`·`react-state-reviewer` → `REPORT.md`. 커밋·PR은 하지 않습니다. 마지막 출력은 통과 요약, 사람이 봐야 할 것, 다음 단계 세 줄입니다.
 
 ## 저장소 구조
 
@@ -291,7 +291,7 @@ binary-agents/
 ├── .claude-plugin/
 │   ├── plugin.json          # 플러그인 매니페스트 (version 없음 → 커밋이 버전)
 │   └── marketplace.json     # 이 레포 자체를 마켓플레이스로 등록
-├── agents/                  # 리뷰 서브에이전트 9개 (read-only)
+├── agents/                  # 리뷰 서브에이전트 8개 (read-only) + subagent-builder
 ├── skills/
 │   ├── fe-*/                # 판단 기준 스킬 9개 (쓰기·리뷰 양쪽에서 로드)
 │   ├── spec/                # tier 3 진입점

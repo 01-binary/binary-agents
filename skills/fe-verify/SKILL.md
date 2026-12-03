@@ -26,7 +26,7 @@ allowed-tools: Read, Glob, Grep, Edit, Write, Skill, Agent, Bash(git status:*), 
 2. 각각 Grep으로 import하는 파일 전부 찾기 (barrel `index.ts` 거쳐서 쓰는 곳 포함)
 3. 호출처마다: 바뀐 동작에 영향받나? → 받으면 그 호출처에 테스트가 있는지 확인, 없으면 **그 호출처 기준 테스트를 추가**하고 1단계 재실행
 4. 공용 컴포넌트·훅(2곳 이상에서 씀)을 고쳤으면 2단계 스크린샷에 **원래 작업 화면 + 다른 사용처 1곳**을 추가
-5. 결과를 PR 본문 "영향 범위" 섹션에 쓴다: `바뀐 export N개 → 호출처 M곳 → 확인 완료 / 테스트 추가 K개`. 호출처가 10곳 넘으면 멈추고 사용자에게 알린다 — tier 3 신호
+5. 결과를 REPORT.md "영향 범위" 항목에 쓴다: `바뀐 export N개 → 호출처 M곳 → 확인 완료 / 테스트 추가 K개`. 호출처가 10곳 넘으면 멈추고 사용자에게 알린다 — tier 3 신호
 
 ## 2. 브라우저 증거 (UI 변경이 있을 때)
 순서대로 가능한 방법을 쓴다:
@@ -53,11 +53,11 @@ allowed-tools: Read, Glob, Grep, Edit, Write, Skill, Agent, Bash(git status:*), 
 - `binary-agents:a11y-reviewer` — UI 변경이 있을 때
 - `binary-agents:react-state-reviewer` — 상태·훅·Context 변경이 있을 때
 
-🔴 항목은 고치고 1단계부터 다시. 🟡은 PR 본문 "리뷰 포인트"에 적는다. 스타일 지적은 여기서 다루지 않는다 (`/binary-agents:fundamentals-review`는 사람이 필요할 때 따로 호출).
+Critical(🔴)은 고치고 1단계부터 다시. Recommended(🟡)는 REPORT.md "리뷰어 🟡 항목"에 적는다. 스타일 지적은 여기서 다루지 않는다 (`/binary-agents:fundamentals-review`는 사람이 필요할 때 따로 호출).
 
 ## 5. 검증 리포트 (커밋·PR은 하지 않는다)
 `.claude/verify/<branch>/REPORT.md`에 아래를 쓴다. 나중에 `/binary-agents:pr`이 이 파일을 PR 본문에 붙인다.
-- 실행한 명령과 결과 (typecheck / lint / test 통과 여부, 테스트 개수)
+- 실행한 명령과 결과: 명령마다 출력 마지막 줄을 그대로 붙인다 (typecheck / lint / test, 테스트 개수)
 - 스크린샷 경로 (두 뷰포트) 또는 "브라우저 검증 건너뜀: <이유>"
 - 영향 범위 (1.5 단계 결과)
 - 리뷰어 🟡 항목
