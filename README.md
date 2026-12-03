@@ -4,7 +4,7 @@ Claude Code 서브에이전트, 슬래시 명령어, 스킬 컬렉션 + 동기�
 
 ## 소개
 
-`binary-agents`는 프론트엔드(React/TS) 작업을 위한 **Claude Code 플러그인**입니다. Toss Frontend Fundamentals 기반 리뷰 서브에이전트, 코드를 쓸 때 자동으로 적용되는 `fe-*` 스킬, 구현 마무리 검증 루프(`/binary-agents:fe-verify`), 편집 시 포맷·세션 종료 시 typecheck+test 훅을 한 묶음으로 제공합니다.
+`binary-agents`는 프론트엔드(React/TS) 작업을 위한 **Claude Code 플러그인**입니다. Toss Frontend Fundamentals 기반 리뷰 서브에이전트, 코드를 쓸 때 자동으로 적용되는 `fe-*` 스킬, 구현 마무리 검증 루프(`/binary-agents:fe-verify`), 편집 시 포맷·세션 종료 시 lint+typecheck+test 훅을 한 묶음으로 제공합니다.
 
 설계 원칙은 셋입니다.
 - **검증은 기계가**: lint·typecheck·test·스크린샷은 훅과 스킬이 돌리고 증거를 남깁니다.

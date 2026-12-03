@@ -169,7 +169,7 @@ binary-agents/
 ├── .claude-plugin/ ← 플러그인 매니페스트 + 마켓플레이스
 ├── agents/         ← AI 리뷰어 정의 (마크다운 파일)
 ├── skills/         ← 스킬·슬래시 커맨드 정의 (SKILL.md + 부속 파일)
-├── hooks/ scripts/ ← 포맷·typecheck·test 훅
+├── hooks/ scripts/ ← 포맷·lint·typecheck·test 훅
 ├── templates/      ← GitHub tier 라벨 워크플로
 └── bin/ src/       ← 예전 npx 설치 도구 (호환용)
 ```
