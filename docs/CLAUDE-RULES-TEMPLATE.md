@@ -83,7 +83,7 @@
 - `Edit(...)` 규칙은 Write·MultiEdit·NotebookEdit에도 걸립니다. 경로는 gitignore 문법이고, `/`로 시작하면 이 설정 파일이 있는 프로젝트 루트 기준입니다.
 - 규칙은 deny → ask → allow 순으로 봅니다. 그래서 더 넓은 allow 규칙이 있어도 이 경로는 묻습니다. ask·deny는 폴더 신뢰 단계 없이 바로 적용됩니다.
 - Claude의 파일 편집 도구와, Bash의 리다이렉션(`>`)·`sed`·`tee`처럼 Claude Code가 알아보는 파일 명령에 걸립니다. 스크립트가 파일을 직접 여는 경우 같은 길은 막지 못하므로, 절대 바뀌면 안 되는 파일은 샌드박스나 CI 검사로 함께 막습니다.
-- 경로는 실제 폴더 구조로 바꿔 씁니다. 없는 경로를 적어 두면 보호받는다고 착각하게 됩니다.
+- 경로는 실제 폴더 구조로 바꿔 씁니다. 없는 경로를 적어 두면 보호받는다고 착각하게 됩니다. PR tier 라벨의 보호 경로(`templates/github/pr-tier.yml`의 `PROTECTED`)와 함께 맞춥니다.
 - 문법 출처: [Claude Code 권한 문서](https://code.claude.com/docs/en/permissions)
 
 ---
