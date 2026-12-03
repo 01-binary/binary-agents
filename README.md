@@ -158,7 +158,7 @@ evals/<케이스>/
 
 ### 케이스 추가
 
-1. 반복된 교정(`/binary-agents:promote`가 모으는 것)에서 하나를 고른다. 기준에는 **PR에서 실제로 반려할 것**만 넣는다.
+1. `/binary-agents:promote` 제안서의 "eval 후보"에서 하나를 고른다. 후보는 실제로 틀린 요청과 코드에서 나온 것이라, 미리 설계한 시나리오보다 Δ가 실제 실수를 반영한다. 기준에는 **PR에서 실제로 반려할 것**만 넣는다.
 2. 해당 스킬 `references/examples.md`의 ❌ 안티패턴을 FAIL 문장으로, ✅를 PASS 문장으로, 🔍 패턴을 regex 채점기로 옮긴다. "해야 하는데 안 한 것"만 재면 과하게 굴어도 점수가 오르므로, `fe-tradeoffs`의 "하지 말아야 할 제안"에서 반대 케이스도 만든다.
 3. `reference/good.*`, `reference/bad.*`를 쓰고 `node scripts/check-eval-graders.mjs`로 기준부터 검사한다.
 4. 스킬을 고치기 **전에** 돌려서 떨어지는 걸 확인한 뒤, 스킬을 고치고 다시 돌린다.
