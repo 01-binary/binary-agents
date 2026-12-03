@@ -301,7 +301,7 @@ binary-agents/
 │   └── commit/ branch/ pr/ review-comments/
 ├── evals/                   # 플러그인 eval 케이스 (문제 + 채점 기준 + 정답지)
 ├── hooks/hooks.json         # PostToolUse 포맷, Stop lint+typecheck+test
-├── scripts/                 # 훅 스크립트, eval 채점기 검사(check-eval-graders.mjs), README 누락 검사(check-readme.mjs)
+├── scripts/                 # 훅 스크립트와 시험(test-stop-verify.sh), eval 채점기 검사(check-eval-graders.mjs), README 누락 검사(check-readme.mjs)
 ├── templates/github/        # PR tier 라벨 워크플로 + branch protection 가이드
 ├── docs/
 │   ├── CLAUDE-RULES-TEMPLATE.md # 프로젝트 CLAUDE.md 템플릿 (30줄 안쪽)
