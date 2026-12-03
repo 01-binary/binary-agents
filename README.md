@@ -4,7 +4,7 @@ Claude Code 서브에이전트, 슬래시 명령어, 스킬 컬렉션 + 동기�
 
 ## 소개
 
-`binary-agents`는 프론트엔드(React/TS) 작업을 위한 **Claude Code 플러그인**입니다. Toss Frontend Fundamentals 기반 리뷰 서브에이전트, 코드를 쓸 때 자동으로 적용되는 `fe-*` 스킬, 구현 마무리 검증 루프(`/binary-agents:fe-verify`), 편집 시 포맷·세션 종료 시 typecheck+test 훅을 한 묶음으로 제공합니다.
+`binary-agents`는 프론트엔드(React/TS) 작업을 위한 **Claude Code 플러그인**입니다. Toss Frontend Fundamentals 기반 리뷰 서브에이전트, 코드를 쓸 때 자동으로 적용되는 `fe-*` 스킬, 구현 마무리 검증 루프(`/binary-agents:fe-verify`), 편집 시 포맷·세션 종료 시 lint+typecheck+test 훅을 한 묶음으로 제공합니다.
 
 설계 원칙은 셋입니다.
 - **검증은 기계가**: lint·typecheck·test·스크린샷은 훅과 스킬이 돌리고 증거를 남깁니다.
@@ -102,7 +102,7 @@ EOF
 |--------|------|
 | `PostToolUse` (Edit/Write) | 방금 편집한 파일 하나만 `prettier` → `eslint --fix`. 실패해도 막지 않음 |
 | `SessionStart` | 마지막 promote 후 14일이 지났고 그 뒤 새로 쌓인 지적(auto memory의 `type: feedback` 메모리)이 1개 이상이면 Claude가 먼저 `/binary-agents:promote`를 제안. 커밋 내역은 보지 않음. worktree도 메인 레포의 날짜·메모리를 같이 씀 |
-| `Stop` | `typecheck`(없으면 `tsc --noEmit`) + `test` 실패 시 exit 2로 Claude를 되돌림. turbo 모노레포(`turbo.json`)면 HEAD 대비 바뀐 패키지만 타입 검사 태스크 + `test`(`turbo --filter='[HEAD]'`). 타입 검사 태스크는 `check-types`·`typecheck`·`type-check` 중 `turbo.json`에 있는 것을 쓰고, 없는 태스크는 빼며 둘 다 없으면 통과. 마지막 40줄만 전달. 되돌린 뒤에도 다시 검사하되 연속 2번까지만 되돌리고, 그래도 실패면 통과시키며 사용자에게 경고를 띄움. 변경이 없거나 `subagent`·`workflow`·`teammate`가 아직 작업 중이면 통과(dev 서버 같은 `shell`·`monitor`는 세지 않음) |
+| `Stop` | 바뀐 JS/TS 파일의 `eslint`(규칙 위반만, 설정 오류는 통과) + `typecheck`(없으면 `tsc --noEmit`) + `test` 실패 시 exit 2로 Claude를 되돌림. 실패는 한 번에 모아 보여 줌. turbo 모노레포(`turbo.json`)면 HEAD 대비 바뀐 패키지만 타입 검사 태스크 + `test`(`turbo --filter='[HEAD]'`). 타입 검사 태스크는 `check-types`·`typecheck`·`type-check` 중 `turbo.json`에 있는 것을 쓰고, 없는 태스크는 빼며 둘 다 없으면 통과. 마지막 40줄만 전달. 되돌린 뒤에도 다시 검사하되 연속 2번까지만 되돌리고, 그래도 실패면 통과시키며 사용자에게 경고를 띄움. 변경이 없거나 `subagent`·`workflow`·`teammate`가 아직 작업 중이면 통과(dev 서버 같은 `shell`·`monitor`는 세지 않음) |
 
 ## 운영 루프 (자가개선, 사람 승인제)
 
@@ -158,7 +158,7 @@ evals/<케이스>/
 
 ### 케이스 추가
 
-1. 반복된 교정(`/binary-agents:promote`가 모으는 것)에서 하나를 고른다. 기준에는 **PR에서 실제로 반려할 것**만 넣는다.
+1. `/binary-agents:promote` 제안서의 "eval 후보"에서 하나를 고른다. 기준에는 **PR에서 실제로 반려할 것**만 넣는다.
 2. 해당 스킬 `references/examples.md`의 ❌ 안티패턴을 FAIL 문장으로, ✅를 PASS 문장으로, 🔍 패턴을 regex 채점기로 옮긴다. "해야 하는데 안 한 것"만 재면 과하게 굴어도 점수가 오르므로, `fe-tradeoffs`의 "하지 말아야 할 제안"에서 반대 케이스도 만든다.
 3. `reference/good.*`, `reference/bad.*`를 쓰고 `node scripts/check-eval-graders.mjs`로 기준부터 검사한다.
 4. 스킬을 고치기 **전에** 돌려서 떨어지는 걸 확인한 뒤, 스킬을 고치고 다시 돌린다.
@@ -167,7 +167,7 @@ evals/<케이스>/
 
 실행은 매번 빈 폴더에서 시작하고 전역 CLAUDE.md·다른 플러그인·프로젝트 설정은 실리지 않습니다. 필요한 코드는 문제에 붙여 넣습니다. 기본은 읽기 전용 도구만 허용되므로, 지금 케이스들은 답변에 코드를 쓰게 하고 그 답변을 채점합니다.
 
-스킬이나 에이전트를 추가·삭제했으면 `node scripts/check-readme.mjs`로 README에 빠진 이름이 없는지 확인합니다.
+스킬이나 에이전트를 추가·삭제했으면 `node scripts/check-readme.mjs`로 README에 빠진 이름이 없는지 확인합니다. 훅 스크립트(`scripts/stop-verify.sh`)를 고쳤으면 `bash scripts/test-stop-verify.sh`를 돌립니다.
 
 ## 개발 흐름 (tier)
 
@@ -282,7 +282,7 @@ Claude가:
 /binary-agents:fe-verify 장바구니 수량 버튼 추가
 ```
 
-최대 3회 루프: 정적 검사 → 영향 범위 → 브라우저 증거(agent-browser, Playwright, 브라우저 도구 순. 모두 없으면 "건너뜀" 명시) → `/simplify` → `a11y-reviewer`·`react-state-reviewer` → `REPORT.md`. 커밋·PR은 하지 않습니다. 마지막 출력은 통과 요약, 사람이 봐야 할 것, 다음 단계 세 줄입니다.
+최대 3회 루프: 정적 검사 → 영향 범위 → (tier 3만) 핵심 줄을 일부러 틀리게 해 테스트가 잡는지 확인 → 브라우저 증거(agent-browser, Playwright, 브라우저 도구 순. 모두 없으면 "건너뜀" 명시) → `/simplify` → `a11y-reviewer`·`react-state-reviewer` → `REPORT.md`. 커밋·PR은 하지 않습니다. 마지막 출력은 통과 요약, 사람이 봐야 할 것, 다음 단계 세 줄입니다.
 
 ## 저장소 구조
 
@@ -300,8 +300,8 @@ binary-agents/
 │   ├── promote/             # 월 1회 승격 제안서
 │   └── commit/ branch/ pr/ review-comments/
 ├── evals/                   # 플러그인 eval 케이스 (문제 + 채점 기준 + 정답지)
-├── hooks/hooks.json         # PostToolUse 포맷, Stop typecheck+test
-├── scripts/                 # 훅 스크립트, eval 채점기 검사(check-eval-graders.mjs), README 누락 검사(check-readme.mjs)
+├── hooks/hooks.json         # PostToolUse 포맷, Stop lint+typecheck+test
+├── scripts/                 # 훅 스크립트와 시험(test-stop-verify.sh), eval 채점기 검사(check-eval-graders.mjs), README 누락 검사(check-readme.mjs)
 ├── templates/github/        # PR tier 라벨 워크플로 + branch protection 가이드
 ├── docs/
 │   ├── CLAUDE-RULES-TEMPLATE.md # 프로젝트 CLAUDE.md 템플릿 (30줄 안쪽)

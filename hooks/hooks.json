@@ -1,5 +1,5 @@
 {
-  "description": "binary-agents: 편집한 파일 포맷(PostToolUse), 세션 종료 전 typecheck+test 게이트(Stop), promote 시기 제안(SessionStart)",
+  "description": "binary-agents: 편집한 파일 포맷(PostToolUse), 세션 종료 전 lint+typecheck+test 게이트(Stop), promote 시기 제안(SessionStart)",
   "hooks": {
     "PostToolUse": [
       {
