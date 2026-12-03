@@ -102,7 +102,7 @@ EOF
 |--------|------|
 | `PostToolUse` (Edit/Write) | 방금 편집한 파일 하나만 `prettier` → `eslint --fix`. 실패해도 막지 않음 |
 | `SessionStart` | 마지막 promote 후 14일이 지났고 그 뒤 새로 쌓인 지적(auto memory의 `type: feedback` 메모리)이 1개 이상이면 Claude가 먼저 `/binary-agents:promote`를 제안. 커밋 내역은 보지 않음. worktree도 메인 레포의 날짜·메모리를 같이 씀 |
-| `Stop` | `typecheck`(없으면 `tsc --noEmit`) + `test` 실패 시 exit 2로 Claude를 되돌림. turbo 모노레포(`turbo.json`)면 HEAD 대비 바뀐 패키지만 타입 검사 태스크 + `test`(`turbo --filter='[HEAD]'`). 타입 검사 태스크는 `check-types`·`typecheck`·`type-check` 중 `turbo.json`에 있는 것을 쓰고, 없는 태스크는 빼며 둘 다 없으면 통과. 마지막 40줄만 전달. 되돌린 뒤에도 다시 검사하되 연속 2번까지만 되돌리고, 그래도 실패면 통과시키며 사용자에게 경고를 띄움. 변경이 없거나 `subagent`·`workflow`·`teammate`가 아직 작업 중이면 통과(dev 서버 같은 `shell`·`monitor`는 세지 않음) |
+| `Stop` | 바뀐 JS/TS 파일의 `eslint`(규칙 위반만, 설정 오류는 통과) + `typecheck`(없으면 `tsc --noEmit`) + `test` 실패 시 exit 2로 Claude를 되돌림. 실패는 한 번에 모아 보여 줌. turbo 모노레포(`turbo.json`)면 HEAD 대비 바뀐 패키지만 타입 검사 태스크 + `test`(`turbo --filter='[HEAD]'`). 타입 검사 태스크는 `check-types`·`typecheck`·`type-check` 중 `turbo.json`에 있는 것을 쓰고, 없는 태스크는 빼며 둘 다 없으면 통과. 마지막 40줄만 전달. 되돌린 뒤에도 다시 검사하되 연속 2번까지만 되돌리고, 그래도 실패면 통과시키며 사용자에게 경고를 띄움. 변경이 없거나 `subagent`·`workflow`·`teammate`가 아직 작업 중이면 통과(dev 서버 같은 `shell`·`monitor`는 세지 않음) |
 
 ## 운영 루프 (자가개선, 사람 승인제)
 
@@ -300,7 +300,7 @@ binary-agents/
 │   ├── promote/             # 월 1회 승격 제안서
 │   └── commit/ branch/ pr/ review-comments/
 ├── evals/                   # 플러그인 eval 케이스 (문제 + 채점 기준 + 정답지)
-├── hooks/hooks.json         # PostToolUse 포맷, Stop typecheck+test
+├── hooks/hooks.json         # PostToolUse 포맷, Stop lint+typecheck+test
 ├── scripts/                 # 훅 스크립트, eval 채점기 검사(check-eval-graders.mjs), README 누락 검사(check-readme.mjs)
 ├── templates/github/        # PR tier 라벨 워크플로 + branch protection 가이드
 ├── docs/
