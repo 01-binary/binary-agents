@@ -4,6 +4,7 @@
 # - subagent·workflow·teammate 가 아직 작업 중이면 통과. dev 서버 같은 shell·monitor 등 그 밖의 백그라운드 작업은 세지 않는다
 # - JS/TS 프로젝트가 아니면 통과
 # - 실패 로그는 마지막 40줄만 stderr 로
+# 고치면 bash scripts/test-stop-verify.sh 로 확인한다
 set -u
 input="$(cat)"
 active="$(printf '%s' "$input" | jq -r '.stop_hook_active // false')"

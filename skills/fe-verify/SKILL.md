@@ -31,7 +31,7 @@ allowed-tools: Read, Glob, Grep, Edit, Write, Skill, Agent, Bash(git status:*), 
 5. 결과를 REPORT.md "영향 범위" 항목에 쓴다: `바뀐 export N개 → 호출처 M곳 → 확인 완료 / 테스트 추가 K개`. 호출처가 10곳 넘으면 멈추고 사용자에게 알린다 — tier 3 신호
 
 ## 1.7 테스트가 실제로 잡는지 (tier 3만)
-SPEC.md로 시작한 작업이거나 광고 SDK·수익·공용 컴포넌트를 건드렸을 때만 한다. 시간이 들어 tier 1·2에는 하지 않는다.
+SPEC.md로 시작한 작업이거나, 바뀐 파일이 프로젝트의 tier 3 경로(`.claude/settings.json`의 `permissions.ask`, PR tier의 `PROTECTED`)에 걸릴 때만 한다. 시간이 들어 tier 1·2에는 하지 않고, 테스트로 잡을 로직이 없는 변경(CI·설정만)도 건너뛴다.
 1. 바뀐 핵심 로직에서 한 줄을 고른다 (금액·조건·경계값을 정하는 줄)
 2. 그 파일의 `git diff`를 기억해 두고, 그 줄을 일부러 틀리게 바꾼다 (비교 연산자 뒤집기, 경계값 ±1, 반환값 바꾸기)
 3. 테스트를 돌린다. 실패해야 정상이다
