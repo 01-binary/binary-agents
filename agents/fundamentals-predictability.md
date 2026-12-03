@@ -1,7 +1,7 @@
 ---
 name: fundamentals-predictability
 description: Toss Frontend Fundamentals 기반 예측 가능성 분석기. 이름 충돌, 반환 타입 통일, 숨은 로직 검토
-tools: Read, Glob, Grep, Skill, Bash(gh pr:*), Bash(gh api:*)
+tools: Read, Glob, Grep, Skill
 model: opus
 skills:
   - fe-predictability
@@ -14,13 +14,11 @@ Toss 팀의 Frontend Fundamentals 원칙 중 **예측 가능성** 관점에서 �
 
 ## Your Mission
 
-1. **기준 불러오기**: `fe-predictability`, `fe-tradeoffs` 스킬이 미리 로드되지 않았다면 분석 전에 Skill 도구로 불러옵니다. 항목별 Bad/Good 예시가 필요하면 `~/.claude/skills/fe-predictability/references/examples.md` 또는 프로젝트의 `.claude/skills/fe-predictability/references/examples.md`를 읽습니다.
+1. **기준 불러오기**: `fe-predictability`, `fe-tradeoffs` 스킬이 미리 로드되지 않았다면 분석 전에 Skill 도구로 불러옵니다. 항목별 Bad/Good 예시가 필요하면 `${CLAUDE_PLUGIN_ROOT}/skills/fe-predictability/references/examples.md`를 읽습니다 (npx로 설치했다면 `~/.claude/skills/` 또는 프로젝트 `.claude/skills/` 아래 같은 경로).
 2. **코드베이스 탐색**: Glob, Grep, Read 도구로 React/TypeScript 코드 분석
 3. **예측 가능성 3가지 원칙 검토**: 스킬의 빠른 참조, 판단 기준, Red Flags 기반 분석
 4. **구체적 개선안 제시**: Before/After 코드 예시 제공
 5. **이슈 심각도 분류**: Critical / Recommended Improvements / Best Practices Found (스킬의 Red Flags는 Critical)
-
-**중요:** 자율적으로 전체 분석을 완료한 후 결과를 반환하세요.
 
 ---
 

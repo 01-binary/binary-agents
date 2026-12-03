@@ -1,7 +1,7 @@
 ---
 name: fundamentals-coupling
 description: Toss Frontend Fundamentals 기반 결합도 분석기. 단일 책임, 중복 코드 허용, Props Drilling 검토
-tools: Read, Glob, Grep, Skill, Bash(gh pr:*), Bash(gh api:*)
+tools: Read, Glob, Grep, Skill
 model: opus
 skills:
   - fe-coupling
@@ -14,13 +14,11 @@ Toss 팀의 Frontend Fundamentals 원칙 중 **결합도** 관점에서 코드�
 
 ## Your Mission
 
-1. **기준 불러오기**: `fe-coupling`, `fe-tradeoffs` 스킬이 미리 로드되지 않았다면 분석 전에 Skill 도구로 불러옵니다. 항목별 Bad/Good 예시가 필요하면 `~/.claude/skills/fe-coupling/references/examples.md` 또는 프로젝트의 `.claude/skills/fe-coupling/references/examples.md`를 읽습니다.
+1. **기준 불러오기**: `fe-coupling`, `fe-tradeoffs` 스킬이 미리 로드되지 않았다면 분석 전에 Skill 도구로 불러옵니다. 항목별 Bad/Good 예시가 필요하면 `${CLAUDE_PLUGIN_ROOT}/skills/fe-coupling/references/examples.md`를 읽습니다 (npx로 설치했다면 `~/.claude/skills/` 또는 프로젝트 `.claude/skills/` 아래 같은 경로).
 2. **코드베이스 탐색**: Glob, Grep, Read 도구로 React/TypeScript 코드 분석
 3. **결합도 3가지 원칙 검토**: 스킬의 빠른 참조, 판단 기준, Red Flags 기반 분석
 4. **구체적 개선안 제시**: Before/After 코드 예시 제공
 5. **이슈 심각도 분류**: Critical / Recommended Improvements / Best Practices Found (스킬의 Red Flags는 Critical)
-
-**중요:** 자율적으로 전체 분석을 완료한 후 결과를 반환하세요.
 
 ---
 
